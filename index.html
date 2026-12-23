@@ -731,6 +731,7 @@
       showShots(i);
     }
     function stepTo(d){
+      if(!places.length) return;
       var i=(sel+d+places.length)%places.length; hintOff(); pick(i);
       var c=chips[i];
       if(c && c.parentNode && window.matchMedia("(max-width:959px)").matches){
@@ -741,7 +742,7 @@
     pick=readout;
     if(el("prevPlace")) el("prevPlace").addEventListener("click",function(){ stepTo(-1); });
     if(el("nextPlace")) el("nextPlace").addEventListener("click",function(){ stepTo(1); });
-    if(!places.length){ if(box) box.style.display="none"; return; }
+    if(!places.length){ if(box) box.style.display="none"; var ro=document.querySelector(".readout"); if(ro) ro.style.display="none"; return; }
     readout(0);
     if(!cv || !window.d3 || !window.topojson || !cv.getContext){ box.style.display="none"; chips.forEach(function(c,k){ c.addEventListener("click",function(){ readout(k); }); }); return; }
     if(hint && window.matchMedia("(hover:none)").matches) hint.textContent="Swipe to spin · tap a pin";
