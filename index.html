@@ -381,7 +381,7 @@
     <div class="wrap toc-grid">
       <div>
         <div class="dept"><span class="folio">Inside</span><span class="caps">Contents</span></div>
-        <ol class="toc"><li><a href="#atlas"><span class="n">02</span><span class="t">The Atlas</span><span class="d">42 places, 10 countries, one globe</span></a></li><li><a href="#work"><span class="n">03</span><span class="t">The Work</span><span class="d">8 reels, 24M views between them</span></a></li><li><a href="#partners"><span class="n">04</span><span class="t">Partners</span><span class="d">23 brands and the media kit</span></a></li><li><a href="#gear"><span class="n">05</span><span class="t">The Gear</span><span class="d">What is in the bag</span></a></li><li><a href="#ninety"><span class="n">06</span><span class="t">The Ninety</span><span class="d">A 90 day challenge, filmed daily</span></a></li><li><a href="#shelf"><span class="n">07</span><span class="t">The Shelf</span><span class="d">5 books for the ninety days</span></a></li><li><a href="#about"><span class="n">08</span><span class="t">About</span><span class="d">Who is behind it, and the press</span></a></li><li><a href="#letters"><span class="n">09</span><span class="t">Letters</span><span class="d">Ask a question, get in touch</span></a></li></ol>
+        <ol class="toc"><li><a href="#atlas"><span class="n">02</span><span class="t">The Atlas</span><span class="d">42 places, 10 countries, one globe</span></a></li><li><a href="#work"><span class="n">03</span><span class="t">The Work</span><span class="d">8 reels, 24M views between them</span></a></li><li><a href="#partners"><span class="n">04</span><span class="t">Partners</span><span class="d">23 brands and the media kit</span></a></li><li><a href="#gear"><span class="n">05</span><span class="t">The Gear</span><span class="d">What is in the bag</span></a></li><li><a href="#ninety"><span class="n">06</span><span class="t">The Ninety</span><span class="d">A 90 day challenge, filmed daily</span></a></li><li><a href="#shelf"><span class="n">07</span><span class="t">The Shelf</span><span class="d">3 books for the ninety days</span></a></li><li><a href="#about"><span class="n">08</span><span class="t">About</span><span class="d">Who is behind it, and the press</span></a></li><li><a href="#letters"><span class="n">09</span><span class="t">Letters</span><span class="d">Ask a question, get in touch</span></a></li></ol>
       </div>
       <div id="numbers">
         <div class="dept"><span class="folio">01</span><span class="caps">By the numbers</span></div>
@@ -511,10 +511,10 @@
   <!-- 07 SHELF -->
   <section class="paper" id="shelf">
     <div class="wrap">
-      <div class="dept"><span class="folio">07</span><span class="caps">5 books</span></div>
+      <div class="dept"><span class="folio">07</span><span class="caps">3 books</span></div>
       <h2>The Shelf</h2>
-      <p class="standfirst">The reading plan for the ninety days. The lit spine is the one open this week.</p>
-      <div class="spines" id="spines"><div class="spine open" data-from="1" data-to="3"><div><p class="st">Atomic Habits</p><p class="sa">James Clear</p></div><div><p class="sw">Weeks 1 to 3</p><p class="sp">With Psalm 23</p></div></div><div class="spine" data-from="4" data-to="5"><div><p class="st">Enchiridion</p><p class="sa">Epictetus</p></div><div><p class="sw">Weeks 4 to 5</p><p class="sp">With Proverbs, a chapter a day</p></div></div><div class="spine" data-from="6" data-to="8"><div><p class="st">The Creative Act</p><p class="sa">Rick Rubin</p></div><div><p class="sw">Weeks 6 to 8</p><p class="sp">With Proverbs, continued</p></div></div><div class="spine" data-from="9" data-to="10"><div><p class="st">How to Win Friends and Influence People</p><p class="sa">Dale Carnegie</p></div><div><p class="sw">Weeks 9 to 10</p><p class="sp">With Matthew 5</p></div></div><div class="spine" data-from="11" data-to="13"><div><p class="st">The Artist&#x27;s Way</p><p class="sa">Julia Cameron</p></div><div><p class="sw">Weeks 11 to 13</p><p class="sp">With Abraham, David and Joseph</p></div></div></div>
+      <p class="standfirst">The reading order for the ninety days. The lit spine is the one open now.</p>
+      <div class="spines" id="spines"><div class="spine open"><div><p class="st">Man&#x27;s Search for Meaning</p><p class="sa">Viktor E. Frankl</p></div><div><p class="sw">Reading now</p></div></div><div class="spine"><div><p class="st">Beyond Good and Evil</p><p class="sa">Friedrich Nietzsche</p></div><div><p class="sw">Up next</p></div></div><div class="spine"><div><p class="st">Meditations</p><p class="sa">Marcus Aurelius</p></div><div><p class="sw">Then, probably</p></div></div></div>
     </div>
   </section>
 
@@ -531,7 +531,7 @@
           <span class="caps" style="color:var(--spot)">Press</span>
           <h3>Cover story</h3>
           <p>LiveStory put me on the cover. The feature covers the mountain moment that changed things, going viral, and making content while still in school.</p>
-          <a class="more" href="https://www.lulu.com/shop/livestory/livestory-liam-cornish/paperback/product-je6pggr.html" target="_blank" rel="noopener noreferrer">See the issue</a>
+          <a class="more" href="https://www.lulu.com/shop/livestory/livestory-liam-cornish/paperback/product-je6pggr.html" target="_blank" rel="noopener noreferrer">Order the magazine</a>
         </div>
         <div class="pic" style="aspect-ratio:4/5"><img src="media/press.jpg" alt="Liam Cornish on the cover of LiveStory magazine" loading="lazy"></div>
       </div>
@@ -663,6 +663,7 @@
     }
     var week=Math.ceil(day/7);
     [].forEach.call(document.querySelectorAll(".spine"),function(s){
+      if(!s.dataset.from){ if(over) s.classList.remove("open"); return; }
       var a=+s.dataset.from, b=+s.dataset.to;
       s.classList.toggle("open", !over && week>=a && week<=b);
     });
